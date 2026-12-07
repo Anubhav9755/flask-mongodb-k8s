@@ -229,7 +229,7 @@ Screenshots:
 
 ## Problems I ran into
 - The load generator runs on the same 2 core node as everything else and uses a lot of CPU itself. In a real setup the load would come from outside the cluster.
-- I was not in my setup and the laptop I used for assignment had 3.8 GB RAM, so I capped WSL2 memory, gave Minikube 1800 MB.
+- My laptop has 3.8 GB RAM, so I capped WSL2 memory and gave Minikube 1800 MB.
 
 ## Cleanup
 
