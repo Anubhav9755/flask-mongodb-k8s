@@ -71,6 +71,20 @@ kubectl get pods,svc,pv,pvc,hpa
 
 Wait until `mongodb-0` and both `flask-app` pods show `1/1 Running`. The Flask pods stay at `0/1` until MongoDB is up, because their readiness probe checks the database. The password in `k8s/01-mongo-secret.yaml` is only for local testing. Use letters and numbers, an `@` in it broke the connection URI.
 
+### 3(a). Create the secret and deploy
+
+The credentials are not stored in the repo. Create the Secret first. Use letters and numbers only, an `@` in the password broke the connection URI:
+
+```bash
+kubectl create secret generic mongo-auth \
+  --from-literal=DB_USER=admin88 \
+  --from-literal=DB_PASS=kub2321
+kubectl apply -f k8s/
+kubectl get pods,svc,pv,pvc,hpa
+```
+
+`examples/mongo-secret.example.yaml` shows the shape of the Secret. In production I would use sealed-secrets, an external secrets operator, or a cloud secret manager.
+
 ### 4. Open the app
 
 With the Docker driver on Windows I could not reach the NodePort directly, so I used a port-forward and left that terminal open:
