@@ -69,21 +69,26 @@ kubectl apply -f k8s/
 kubectl get pods,svc,pv,pvc,hpa
 ```
 
-Wait until `mongodb-0` and both `flask-app` pods show `1/1 Running`. The Flask pods stay at `0/1` until MongoDB is up, because their readiness probe checks the database. The password in `k8s/01-mongo-secret.yaml` is only for local testing. Use letters and numbers, an `@` in it broke the connection URI.
+Wait until `mongodb-0` and both `flask-app` pods show `1/1 Running`. The Flask pods depend on MongoDB being ready because their readiness probes check the database connection.
 
 ### 3(a). Create the secret and deploy
 
-The credentials are not stored in the repo. Create the Secret first. Use letters and numbers only, an `@` in the password broke the connection URI:
+MongoDB credentials are not stored in the repository. Create the Kubernetes Secret using your own credentials before deploying:
 
 ```bash
 kubectl create secret generic mongo-auth \
-  --from-literal=DB_USER=admin88 \
-  --from-literal=DB_PASS=kub2321
+  --from-literal=DB_USER=YOUR_DB_USER \
+  --from-literal=DB_PASS=YOUR_DB_PASSWORD
+
 kubectl apply -f k8s/
 kubectl get pods,svc,pv,pvc,hpa
 ```
 
-`examples/mongo-secret.example.yaml` shows the shape of the Secret. In production I would use sealed-secrets, an external secrets operator, or a cloud secret manager.
+Replace `YOUR_DB_USER` and `YOUR_DB_PASSWORD` with your actual credentials.
+
+`examples/mongo-secret.example.yaml` provides an example of the Secret structure. Never commit actual credentials to GitHub.
+
+For production deployments, consider using an external secrets manager.
 
 ### 4. Open the app
 
